@@ -3,17 +3,15 @@
 
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
-        int l = 1;
-        int h = n;
-        int ans = 0;
-        while(l <= h) {
-            int m = l+(h-l)/2;
-            if(isBadVersion(m)) {
-                ans = m;
-                h = m-1;
+        int first = 1;
+        int last = n;
+        while(first <= last) {
+            int bad = first + (last - first)/2;
+            if(isBadVersion(bad)) {
+                last = bad - 1;
             }
-            else l = m+1;
+            else first = bad + 1;
         }
-        return ans;
+        return first;
     }
 }
